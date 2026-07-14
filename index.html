@@ -1,33 +1,239 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>학교생활 MBTI</title>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>학교생활 MBTI 테스트</title>
+
 <style>
-body{margin:0;font-family:Arial;background:linear-gradient(#bfe8ff,#eef8ff);overflow:hidden}
-body:before{content:"❄ ❄ ❄ ❄ ❄ ❄";position:fixed;inset:-20%;font-size:40px;animation:s 18s linear infinite;opacity:.3}
-@keyframes s{to{transform:translateY(120vh)}}
-.wrap{max-width:700px;margin:40px auto;background:#ffffffbb;backdrop-filter:blur(10px);padding:24px;border-radius:24px;text-align:center}
-button{padding:12px 20px;border:none;border-radius:20px;margin:8px;background:#7cc8ff;color:#fff;cursor:pointer;transition:.2s}
-button:active{transform:scale(.95);box-shadow:0 0 20px #fff}
-#bar{height:10px;background:#ddd;border-radius:9px;overflow:hidden}#fill{height:100%;width:0;background:#6cf}
-</style></head><body><div class=wrap><h1>☃️ 학교생활 MBTI ❄️</h1><div id=bar><div id=fill></div></div><h2 id=q></h2><div id=a></div><button id=prev>⬅ 이전</button></div>
+*{
+    box-sizing:border-box;
+    font-family:'Arial','맑은 고딕',sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#fff1e6,#ffd6c0);
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+h1{
+    color:#e76f51;
+}
+
+.question{
+    font-size:20px;
+    margin:25px 0;
+    color:#444;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:20px;
+    background:#ffb38a;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff8f70;
+    transform:scale(1.05);
+}
+
+.sparkle{
+    animation:spark .5s;
+}
+
+@keyframes spark{
+    0%{
+        box-shadow:0 0 0 rgba(255,215,0,0);
+    }
+    50%{
+        box-shadow:0 0 25px gold;
+    }
+    100%{
+        box-shadow:0 0 0 rgba(255,215,0,0);
+    }
+}
+
+.result{
+    display:none;
+}
+
+.result h2{
+    color:#e76f51;
+}
+
+.emoji{
+    font-size:60px;
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<div id="quiz">
+    <h1>🌸 학교생활 MBTI 테스트</h1>
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+</div>
+
+
+<div class="result" id="result">
+    <div class="emoji" id="emoji"></div>
+    <h2 id="type"></h2>
+    <p id="desc"></p>
+</div>
+
+</div>
+
+
 <script>
-const qs=[
-["친구가 먼저 다가온다",["신난다(E)","조용히 있다(I)"],["E","I"]],
-["조별과제",["바로 시작(J)","일단 미룸(P)"],["J","P"]],
-["발표",["즐긴다(E)","긴장(I)"],["E","I"]],
-["시험공부",["계획(J)","감(P)"],["J","P"]],
-["수업",["현실(S)","상상(N)"],["S","N"]],
-["동아리",["실용(S)","새로움(N)"],["S","N"]],
-["친구 고민",["공감(F)","해결(T)"],["F","T"]],
-["규칙",["원칙(T)","배려(F)"],["T","F"]],
-["축제",["참여(E)","구경(I)"],["E","I"]],
-["숙제",["미리(J)","막판(P)"],["J","P"]],
-["수업",["암기(S)","이해(N)"],["S","N"]],
-["갈등",["논리(T)","감정(F)"],["T","F"]]];
-let i=0,st={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0},hist=[];
-const major={INTJ:"컴퓨터공학",INTP:"수학",ENTJ:"경영학",ENTP:"AI",INFJ:"심리학",INFP:"문예창작",ENFJ:"교육학",ENFP:"미디어",ISTJ:"행정학",ISFJ:"간호학",ESTJ:"경찰행정",ESFJ:"사회복지",ISTP:"기계공학",ISFP:"디자인",ESTP:"스포츠",ESFP:"공연예술"};
-function draw(){if(i>=qs.length)return res();fill.style.width=i/qs.length*100+'%';q.textContent=(i+1)+'. '+qs[i][0];a.innerHTML='';qs[i][1].forEach((t,n)=>{let b=document.createElement('button');b.textContent=t+' ✨';b.onclick=()=>{st[qs[i][2][n]]++;hist.push(qs[i][2][n]);i++;draw()};a.appendChild(b)})}
-prev.onclick=()=>{if(!hist.length)return;let k=hist.pop();st[k]--;i--;draw();}
-function res(){fill.style.width='100%';let m=(st.E>=st.I?'E':'I')+(st.S>=st.N?'S':'N')+(st.T>=st.F?'T':'F')+(st.J>=st.P?'J':'P');
-document.querySelector('.wrap').innerHTML=`<h1>🎉 ${m}</h1><div style="font-size:90px">`+(m[0]=='E'?'🐻':'🐰')+`</div><p>추천 학과: <b>${major[m]}</b></p><p>❄️ 당신만의 학교생활 MBTI!</p>`}
-draw();
-</script></body></html>
+
+const questions=[
+{
+q:"새 학기 첫날 나는?",
+a:["먼저 친구에게 말을 건다 😊","조용히 분위기를 살핀다 👀"],
+t:["E","I"]
+},
+{
+q:"학교 과제가 나오면?",
+a:["친구들과 같이 계획한다 📚","혼자 생각하며 준비한다 ✏️"],
+t:["E","I"]
+},
+{
+q:"시험 공부 방법은?",
+a:["계획표를 만들어 공부한다 📝","그날 기분에 따라 공부한다 🎧"],
+t:["J","P"]
+},
+{
+q:"친구 고민을 들으면?",
+a:["공감하며 위로한다 💕","해결 방법을 찾아준다 💡"],
+t:["F","T"]
+},
+{
+q:"수업 시간 나는?",
+a:["새로운 아이디어를 많이 낸다 🌈","배운 내용을 꼼꼼히 정리한다 📖"],
+t:["N","S"]
+},
+{
+q:"학교 행사 준비 때 나는?",
+a:["친구들과 즐겁게 참여한다 🎉","맡은 일을 차분히 한다 ⭐"],
+t:["E","J"]
+}
+];
+
+
+let index=0;
+let score={
+E:0,I:0,T:0,F:0,J:0,P:0,N:0,S:0
+};
+
+
+function showQuestion(){
+
+let q=questions[index];
+
+document.getElementById("question").innerHTML=
+(index+1)+". "+q.q;
+
+let html="";
+
+q.a.forEach((answer,i)=>{
+html+=`
+<button onclick="selectAnswer(${i},this)">
+${answer}
+</button>
+`;
+});
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+
+function selectAnswer(num,btn){
+
+btn.classList.add("sparkle");
+
+score[questions[index].t[num]]++;
+
+setTimeout(()=>{
+
+index++;
+
+if(index<questions.length){
+showQuestion();
+}
+else{
+showResult();
+}
+
+},400);
+
+}
+
+
+
+function showResult(){
+
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+
+
+let mbti="";
+
+mbti+=score.E>=score.I?"E":"I";
+mbti+=score.N>=score.S?"N":"S";
+mbti+=score.F>=score.T?"F":"T";
+mbti+=score.J>=score.P?"J":"P";
+
+
+let data={
+"ENFP":["🌈","밝은 에너지의 아이디어 친구","친구들과 어울리는 것을 좋아하고 새로운 경험을 즐겨요."],
+"ENTJ":["🔥","목표를 향해 가는 리더","계획을 세우고 친구들을 이끄는 능력이 있어요."],
+"INFP":["🌷","따뜻한 감성 친구","상상력이 풍부하고 친구를 배려해요."],
+"INTJ":["🧠","조용한 전략가","혼자 생각하며 목표를 이루는 힘이 있어요."],
+"ESFP":["🎉","즐거운 분위기 메이커","학교생활을 재미있게 만드는 친구예요."],
+"ISFP":["🍀","편안한 힐링 친구","차분하고 따뜻한 성격이에요."],
+"ESTJ":["📌","책임감 있는 리더","맡은 일을 끝까지 해내요."],
+"ISTJ":["📚","꼼꼼한 계획가","성실하고 안정적인 학교생활을 해요."]
+};
+
+
+let result=data[mbti]||["✨","특별한 친구","나만의 개성이 빛나는 학교생활을 해요."];
+
+
+document.getElementById("emoji").innerHTML=result[0];
+document.getElementById("type").innerHTML=mbti+" "+result[1];
+document.getElementById("desc").innerHTML=result[2];
+
+}
+
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
